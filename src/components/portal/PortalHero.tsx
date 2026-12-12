@@ -156,7 +156,7 @@ export const PortalHero: React.FC<PortalHeroProps> = ({
         <div className="mt-10 sm:mt-12 pt-6 border-t border-white/15">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4 text-xs text-emerald-100/80">
             <span className="font-mono-report tabular-nums">
-              {summary.total} iniciativas no funil BAVGRU · selecione uma etapa para consultar
+              {summary?.total ?? 0} iniciativas no funil BAVGRU · selecione uma etapa para consultar
             </span>
             <span>
               {isMaster
@@ -172,7 +172,7 @@ export const PortalHero: React.FC<PortalHeroProps> = ({
             className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4"
           >
             {PROJECT_STAGE_ORDER.map((stage) => {
-              const count = summary.byStage[stage] ?? 0;
+              const count = summary?.byStage?.[stage] ?? 0;
               const unlocked = isMaster || unlockedScopes.includes(stage);
               return (
                 <button

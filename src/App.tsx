@@ -132,8 +132,12 @@ export function App() {
   const refreshPublicState = useCallback(async () => {
     try {
       const [sum, auth] = await Promise.all([fetchPublicSummary(), fetchAuthStatus()]);
-      setSummary(sum);
-      setAuthStatus(auth);
+      if (sum && typeof sum === 'object' && sum.byStage && typeof sum.total === 'number') {
+        setSummary(sum);
+      }
+      if (auth && typeof auth === 'object' && Array.isArray(auth.configuredScopes)) {
+        setAuthStatus(auth);
+      }
     } catch {
       // Mantém estado atual em caso de indisponibilidade momentânea
     }
